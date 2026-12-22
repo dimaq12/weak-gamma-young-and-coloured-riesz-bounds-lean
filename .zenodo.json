@@ -1,0 +1,15 @@
+{
+  "title": "Convolutions with weak Lebesgue kernels, coloured Gaussian series, and the negative part of Euler schemes",
+  "description": "<p>Paper and Lean 4 formalisation. Elementary proofs with explicit constants are given for the convolution inequality with a kernel in a weak Lebesgue space (O'Neil, Hunt), for the gamma-Young inequality and the sharp estimate for coloured Gaussian series of Agresti, Germ and Veraar (arXiv:2601.19639) in the case of convolution kernels, for a contraction argument for a semilinear heat equation without noise in the critical space-time Lebesgue space, and for the negative part of Euler schemes for finite systems with multiplicative noise. No well-posedness or positivity theorem for a stochastic partial differential equation is proved; these authors announced a work on local well-posedness and positivity in arXiv:2601.19639, and such a theory has since appeared in arXiv:2606.07417.</p>",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "access_right": "open",
+  "creators": [{"name": "Serikov, Dmitry"}],
+  "license": "Apache-2.0",
+  "keywords": ["weak Lebesgue spaces", "Young's inequality", "Gaussian series", "coloured noise", "critical exponent", "Euler scheme", "positivity", "Lean 4", "Mathlib"],
+  "related_identifiers": [
+    {"identifier": "arXiv:2601.19639", "relation": "references", "resource_type": "publication-preprint"},
+    {"identifier": "arXiv:2606.07417", "relation": "references", "resource_type": "publication-preprint"},
+    {"identifier": "https://github.com/TauCetiProject/TauCeti", "relation": "references", "resource_type": "software"}
+  ]
+}

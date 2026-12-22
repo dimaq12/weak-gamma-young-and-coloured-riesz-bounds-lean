@@ -1,0 +1,187 @@
+{
+ "weak_young": {
+  "trials": 589,
+  "largest_ratio_lhs_rhs": 0.21654999115501633,
+  "holds": true
+ },
+ "p2_less_than_P_iff_p1_greater_than_1": {
+  "violations": 0
+ },
+ "heat_kernel_weak_norm": {
+  "cases": [
+   {
+    "d": 1,
+    "level": 0.01,
+    "sigma_times_measure_power": 0.31288116271567,
+    "constant": 0.3989422804014327,
+    "holds": true
+   },
+   {
+    "d": 1,
+    "level": 1.0,
+    "sigma_times_measure_power": 0.31288116271567,
+    "constant": 0.3989422804014327,
+    "holds": true
+   },
+   {
+    "d": 1,
+    "level": 50.0,
+    "sigma_times_measure_power": 0.3128811627156701,
+    "constant": 0.3989422804014327,
+    "holds": true
+   },
+   {
+    "d": 2,
+    "level": 0.01,
+    "sigma_times_measure_power": 0.14104739588805504,
+    "constant": 0.28209479177387814,
+    "holds": true
+   },
+   {
+    "d": 2,
+    "level": 1.0,
+    "sigma_times_measure_power": 0.14104739588805504,
+    "constant": 0.28209479177387814,
+    "holds": true
+   },
+   {
+    "d": 2,
+    "level": 50.0,
+    "sigma_times_measure_power": 0.14104739588805504,
+    "constant": 0.28209479177387814,
+    "holds": true
+   },
+   {
+    "d": 3,
+    "level": 0.01,
+    "sigma_times_measure_power": 0.07980795851813889,
+    "constant": 0.26593438510466183,
+    "holds": true
+   },
+   {
+    "d": 3,
+    "level": 1.0,
+    "sigma_times_measure_power": 0.07980795851813892,
+    "constant": 0.26593438510466183,
+    "holds": true
+   },
+   {
+    "d": 3,
+    "level": 50.0,
+    "sigma_times_measure_power": 0.07980795851813893,
+    "constant": 0.26593438510466183,
+    "holds": true
+   }
+  ],
+  "holds": true
+ },
+ "critical_exponent": {
+  "violations": 0
+ },
+ "weighted_hausdorff_young": {
+  "largest_log_ratio": -3.316485395529587,
+  "holds": true
+ },
+ "coloured_square_function": {
+  "largest_ratio": 0.23948385135671865,
+  "holds": true
+ },
+ "coloured_exponents": {
+  "violations": 0
+ },
+ "concentration": {
+  "zeta": 4.0,
+  "r": 2.0,
+  "eta": 2.5,
+  "q": 6.666666666666666,
+  "radii": [
+   1.0,
+   0.01,
+   0.0001,
+   1e-06
+  ],
+  "with_weights": [
+   2.6945197343586544,
+   2.6945197343586536,
+   2.6945197343586536,
+   2.694519734358654
+  ],
+  "without_weights": [
+   2.2658119854525838,
+   7.1651266237384625,
+   22.65811985452583,
+   71.65126623738465
+  ]
+ },
+ "order_of_the_bound": {
+  "cases": [
+   {
+    "steps": 10,
+    "below_bound": true,
+    "mean_square_negative_part_divided_by_step": 4.0491837971710805
+   },
+   {
+    "steps": 100,
+    "below_bound": true,
+    "mean_square_negative_part_divided_by_step": 2.8676497021822973
+   },
+   {
+    "steps": 1000,
+    "below_bound": true,
+    "mean_square_negative_part_divided_by_step": 2.7332325477627943
+   },
+   {
+    "steps": 10000,
+    "below_bound": true,
+    "mean_square_negative_part_divided_by_step": 2.7197768866875056
+   }
+  ],
+  "below_bound": true,
+  "at_least_one": true
+ },
+ "euler_negative_part": {
+  "cases": [
+   {
+    "steps": 6,
+    "step_condition": true,
+    "below_bound": true,
+    "mean_square_negative_part": 0.8457257166713629,
+    "divided_by_step": 5.074354300028177,
+    "fraction_of_paths_negative_at_T": 0.571025
+   },
+   {
+    "steps": 12,
+    "step_condition": true,
+    "below_bound": true,
+    "mean_square_negative_part": 0.2885769053507031,
+    "divided_by_step": 3.462922864208437,
+    "fraction_of_paths_negative_at_T": 0.345575
+   },
+   {
+    "steps": 24,
+    "step_condition": true,
+    "below_bound": true,
+    "mean_square_negative_part": 0.009838140531491865,
+    "divided_by_step": 0.23611537275580474,
+    "fraction_of_paths_negative_at_T": 0.1136
+   },
+   {
+    "steps": 48,
+    "step_condition": true,
+    "below_bound": true,
+    "mean_square_negative_part": 0.00015174950580194114,
+    "divided_by_step": 0.007283976278493175,
+    "fraction_of_paths_negative_at_T": 0.007575
+   }
+  ],
+  "step_condition": true,
+  "below_bound": true,
+  "decreasing": true
+ },
+ "pairing_with_negative_part": {
+  "minimum_over_random_graphs": 0.0,
+  "nonnegative": true,
+  "value_for_u_equal_(-1,0)": 1.0
+ },
+ "all_checks_hold": true
+}

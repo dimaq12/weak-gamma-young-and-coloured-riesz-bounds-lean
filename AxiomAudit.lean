@@ -1,0 +1,165 @@
+import WeakGammaColouredRiesz
+
+-- WeakYoung (23 declarations)
+#print axioms WeakGammaColouredRiesz.WeakBound
+#print axioms WeakGammaColouredRiesz.lintegral_Ioc_rpow
+#print axioms WeakGammaColouredRiesz.lintegral_Ioi_rpow
+#print axioms WeakGammaColouredRiesz.setLIntegral_below
+#print axioms WeakGammaColouredRiesz.below_ofReal
+#print axioms WeakGammaColouredRiesz.lintegral_below_rpow
+#print axioms WeakGammaColouredRiesz.lintegral_rpow_eq_meas_lt
+#print axioms WeakGammaColouredRiesz.lintegral_high_le
+#print axioms WeakGammaColouredRiesz.lintegral_low_le
+#print axioms WeakGammaColouredRiesz.pconv
+#print axioms WeakGammaColouredRiesz.measurable_pconv
+#print axioms WeakGammaColouredRiesz.lintegral_pconv
+#print axioms WeakGammaColouredRiesz.pconv_le_holder
+#print axioms WeakGammaColouredRiesz.pconv_le_sup
+#print axioms WeakGammaColouredRiesz.levelConst
+#print axioms WeakGammaColouredRiesz.youngConst
+#print axioms WeakGammaColouredRiesz.levelConst_pos
+#print axioms WeakGammaColouredRiesz.youngConst_pos
+#print axioms WeakGammaColouredRiesz.meas_pconv_le
+#print axioms WeakGammaColouredRiesz.lintegral_pconv_rpow_le_one
+#print axioms WeakGammaColouredRiesz.weakBound_const_mul
+#print axioms WeakGammaColouredRiesz.weak_young
+#print axioms WeakGammaColouredRiesz.exponent_gap
+
+-- Kernels (23 declarations)
+#print axioms WeakGammaColouredRiesz.unitVol
+#print axioms WeakGammaColouredRiesz.unitVol_nonneg
+#print axioms WeakGammaColouredRiesz.unitVol_pos
+#print axioms WeakGammaColouredRiesz.measure_ball_eq
+#print axioms WeakGammaColouredRiesz.powerKernel
+#print axioms WeakGammaColouredRiesz.measurable_powerKernel
+#print axioms WeakGammaColouredRiesz.powerKernel_nonneg
+#print axioms WeakGammaColouredRiesz.powerKernel_superlevel
+#print axioms WeakGammaColouredRiesz.measure_powerKernel_superlevel
+#print axioms WeakGammaColouredRiesz.weakBound_powerKernel
+#print axioms WeakGammaColouredRiesz.powerKernel_not_strong
+#print axioms WeakGammaColouredRiesz.exponents_eq_of_forall_le
+#print axioms WeakGammaColouredRiesz.pconv_ball_ge
+#print axioms WeakGammaColouredRiesz.weakBound_ball
+#print axioms WeakGammaColouredRiesz.weak_young_exponents_necessary
+#print axioms WeakGammaColouredRiesz.heatKernel
+#print axioms WeakGammaColouredRiesz.heatKernel_nonneg
+#print axioms WeakGammaColouredRiesz.measurable_heatKernel
+#print axioms WeakGammaColouredRiesz.rpow_le_mul_exp
+#print axioms WeakGammaColouredRiesz.heatKernel_superlevel
+#print axioms WeakGammaColouredRiesz.heatConst
+#print axioms WeakGammaColouredRiesz.heatConst_pos
+#print axioms WeakGammaColouredRiesz.weakBound_heatKernel
+
+-- CriticalEquation (20 declarations)
+#print axioms WeakGammaColouredRiesz.critical_fixedPoint
+#print axioms WeakGammaColouredRiesz.PowerLipschitz
+#print axioms WeakGammaColouredRiesz.PowerLipschitz.continuous
+#print axioms WeakGammaColouredRiesz.rpow_sub_rpow_le
+#print axioms WeakGammaColouredRiesz.powerLipschitz_abs_rpow
+#print axioms WeakGammaColouredRiesz.intOp
+#print axioms WeakGammaColouredRiesz.enorm_intOp_le
+#print axioms WeakGammaColouredRiesz.pconv_congr
+#print axioms WeakGammaColouredRiesz.stronglyMeasurable_intOp
+#print axioms WeakGammaColouredRiesz.lintegral_enorm_intOp_le
+#print axioms WeakGammaColouredRiesz.ae_integrable_intOp
+#print axioms WeakGammaColouredRiesz.eLpNorm_intOp_le
+#print axioms WeakGammaColouredRiesz.eLpNorm_nonlinearity_sub_le
+#print axioms WeakGammaColouredRiesz.critical_integral_equation
+#print axioms WeakGammaColouredRiesz.criticalExponent
+#print axioms WeakGammaColouredRiesz.lt_criticalExponent
+#print axioms WeakGammaColouredRiesz.criticalExponent_relation
+#print axioms WeakGammaColouredRiesz.heatYoungConst
+#print axioms WeakGammaColouredRiesz.heat_equation_critical
+#print axioms WeakGammaColouredRiesz.heat_equation_local
+
+-- GaussianSeries (24 declarations)
+#print axioms WeakGammaColouredRiesz.IsGaussianFamily
+#print axioms WeakGammaColouredRiesz.exists_isGaussianFamily
+#print axioms WeakGammaColouredRiesz.gaussMoment
+#print axioms WeakGammaColouredRiesz.gaussMoment_ne_top
+#print axioms WeakGammaColouredRiesz.lintegral_gaussianReal_rpow
+#print axioms WeakGammaColouredRiesz.hasLaw_gaussian_sum
+#print axioms WeakGammaColouredRiesz.lintegral_gaussian_sum
+#print axioms WeakGammaColouredRiesz.seriesMoment
+#print axioms WeakGammaColouredRiesz.seriesMoment_eq
+#print axioms WeakGammaColouredRiesz.SeriesBound
+#print axioms WeakGammaColouredRiesz.seriesBound_of_squareFunction
+#print axioms WeakGammaColouredRiesz.memLp_two_of_lintegral
+#print axioms WeakGammaColouredRiesz.ofReal_norm_toLp_sq
+#print axioms WeakGammaColouredRiesz.inner_toLp_eq
+#print axioms WeakGammaColouredRiesz.bessel
+#print axioms WeakGammaColouredRiesz.parseval
+#print axioms WeakGammaColouredRiesz.youngOp
+#print axioms WeakGammaColouredRiesz.youngOp_eq_intOp
+#print axioms WeakGammaColouredRiesz.measurable_youngOp
+#print axioms WeakGammaColouredRiesz.weakBound_rpow
+#print axioms WeakGammaColouredRiesz.seriesBound_of_pconv
+#print axioms WeakGammaColouredRiesz.pconv_two_eq
+#print axioms WeakGammaColouredRiesz.weak_gamma_young
+#print axioms WeakGammaColouredRiesz.iSup_seriesMoment_eq
+
+-- ColouredNoise (13 declarations)
+#print axioms WeakGammaColouredRiesz.le_rpow_mul_rpow
+#print axioms WeakGammaColouredRiesz.sq_le_rpow_mul_rpow
+#print axioms WeakGammaColouredRiesz.coefficient_distribution
+#print axioms WeakGammaColouredRiesz.weighted_hausdorff_young
+#print axioms WeakGammaColouredRiesz.colourConst
+#print axioms WeakGammaColouredRiesz.colourConst_nonneg
+#print axioms WeakGammaColouredRiesz.coloured_squareFunction
+#print axioms WeakGammaColouredRiesz.pconv_rpow_eq
+#print axioms WeakGammaColouredRiesz.coloured_gamma_young
+#print axioms WeakGammaColouredRiesz.trace_class_gamma_young
+#print axioms WeakGammaColouredRiesz.coloured_riesz
+#print axioms WeakGammaColouredRiesz.coloured_exponents_necessary
+#print axioms WeakGammaColouredRiesz.unweighted_colouring_fails
+
+-- EulerScheme (21 declarations)
+#print axioms WeakGammaColouredRiesz.Increment
+#print axioms WeakGammaColouredRiesz.Increment.int2
+#print axioms WeakGammaColouredRiesz.Increment.int1
+#print axioms WeakGammaColouredRiesz.integral_mul_of_indep
+#print axioms WeakGammaColouredRiesz.second_moment_step
+#print axioms WeakGammaColouredRiesz.Coefficients
+#print axioms WeakGammaColouredRiesz.sum_abs_sq_le
+#print axioms WeakGammaColouredRiesz.growth_of_lipschitz
+#print axioms WeakGammaColouredRiesz.exists_coefficients
+#print axioms WeakGammaColouredRiesz.continuous_of_lipschitz
+#print axioms WeakGammaColouredRiesz.euler
+#print axioms WeakGammaColouredRiesz.StepNoise
+#print axioms WeakGammaColouredRiesz.meanSq
+#print axioms WeakGammaColouredRiesz.meanSq_nonneg
+#print axioms WeakGammaColouredRiesz.measurable_pi_of
+#print axioms WeakGammaColouredRiesz.euler_measurable
+#print axioms WeakGammaColouredRiesz.memLp_of_growth
+#print axioms WeakGammaColouredRiesz.sum_integral_growth
+#print axioms WeakGammaColouredRiesz.euler_moment
+#print axioms WeakGammaColouredRiesz.one_add_pow_le_exp
+#print axioms WeakGammaColouredRiesz.recursion_bound
+
+-- Positivity (26 declarations)
+#print axioms WeakGammaColouredRiesz.np
+#print axioms WeakGammaColouredRiesz.np_nonneg
+#print axioms WeakGammaColouredRiesz.np_of_nonneg
+#print axioms WeakGammaColouredRiesz.np_of_nonpos
+#print axioms WeakGammaColouredRiesz.np_sq_le
+#print axioms WeakGammaColouredRiesz.continuous_np
+#print axioms WeakGammaColouredRiesz.QuasiPositive
+#print axioms WeakGammaColouredRiesz.drift_lower_bound
+#print axioms WeakGammaColouredRiesz.np_step
+#print axioms WeakGammaColouredRiesz.meanSqNeg
+#print axioms WeakGammaColouredRiesz.meanSqNeg_nonneg
+#print axioms WeakGammaColouredRiesz.memLp_np
+#print axioms WeakGammaColouredRiesz.negRate
+#print axioms WeakGammaColouredRiesz.negConst
+#print axioms WeakGammaColouredRiesz.negative_step
+#print axioms WeakGammaColouredRiesz.euler_negative_part
+#print axioms WeakGammaColouredRiesz.euler_negative_part_tendsto
+#print axioms WeakGammaColouredRiesz.limit_nonneg
+#print axioms WeakGammaColouredRiesz.exists_stepNoise
+#print axioms WeakGammaColouredRiesz.euler_step_leaves_cone
+#print axioms WeakGammaColouredRiesz.graphDrift
+#print axioms WeakGammaColouredRiesz.graphDrift_quasiPositive
+#print axioms WeakGammaColouredRiesz.graphDrift_lipschitz
+#print axioms WeakGammaColouredRiesz.graph_limit_nonneg
+#print axioms WeakGammaColouredRiesz.laplacian_pairing_nonneg
+#print axioms WeakGammaColouredRiesz.laplacian_pairing_pos

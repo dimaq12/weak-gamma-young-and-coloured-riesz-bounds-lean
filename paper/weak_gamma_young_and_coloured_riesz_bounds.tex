@@ -1,0 +1,507 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Convolutions with weak Lebesgue kernels, coloured Gaussian series, and the negative part of Euler schemes},
+  pdfauthor={Dmitry Serikov}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\lean}[1]{\nolinkurl{#1}}
+\newcommand{\leannote}[1]{\par\smallskip\noindent{\footnotesize Lean: #1.\par}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\weak}[2]{\norm{#1}_{L^{#2,\infty}}}
+
+\title[Convolutions with weak kernels and Gaussian series]{Convolutions with weak Lebesgue kernels, coloured Gaussian series, and the negative part of Euler schemes}
+\author{Dmitry Serikov}
+\email{dmitry.serikoff@gmail.com}
+\subjclass[2020]{Primary 60G15, 44A35; Secondary 35K58, 46E30, 60H35, 68V20}
+\keywords{weak Lebesgue spaces, Young's inequality, Gaussian series, coloured noise, critical exponent, Euler scheme, positivity}
+\date{December 2026}
+
+\begin{document}
+\setlength{\emergencystretch}{3em}
+\begin{abstract}
+We give elementary proofs, with explicit constants and verified in Lean~4, of several estimates which are used in the theory of stochastic reaction--diffusion equations with noise that is not of trace class. The first is the classical convolution inequality for a kernel in a weak Lebesgue space, on measurable abelian groups. From it we derive the $\gamma$-Young inequality of Agresti, Germ and Veraar for Gaussian series, and, by means of a weighted Hausdorff--Young inequality in place of complex interpolation, their sharp estimate for coloured series in the case of the kernels $\abs{x}^{\sigma-d}$ on $\R^d$, including the necessity of the relation between the exponents and of the weights. The same convolution inequality gives a contraction argument for a semilinear heat equation, without noise, in the space-time Lebesgue space of critical exponent. Finally, for finite systems with multiplicative noise we show that the mean square of the negative part of the Euler scheme is at most of the order of the step size, so that mean square limits of the scheme are nonnegative. We do not treat stochastic partial differential equations themselves; see Agresti, Germ and Veraar (arXiv:2606.07417).
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Let $(\gamma_n)$ be independent standard Gaussian variables, $(f_n)$ an orthonormal system in $L^2(\R^d)$, $(\mu_n)$ a scalar sequence and $g$ a function. Gaussian series of the form
+\begin{equation}\label{series}
+\sum_n\gamma_n\mu_n\,K*(gf_n),
+\end{equation}
+where $K$ is the kernel of a smoothing operator, describe the spatial regularity of a multiplicative noise with coefficient $g$ and colouring $(\mu_n)$. Agresti, Germ and Veraar~\cite{AGV} determined when such series converge in Bessel potential spaces. Two of their results are the starting point of this paper: the \emph{$\gamma$-Young inequality} \cite[Theorem~3.1]{AGV}, which treats \eqref{series} for $\mu_n=1$ and $K$ in a weak Lebesgue space, and the estimate for coloured series \cite[Theorems~4.1 and~4.2]{AGV}, in which $(\mu_n)$ is measured in $\ell^\zeta$ with the weights $\norm{f_n}_\infty^2$. In~\cite{AGV} they announced a work on local well-posedness and positivity for stochastic reaction--diffusion equations. Such a theory has since appeared: in~\cite{AGVlocal} they develop a local theory in critical spaces, with instantaneous regularisation, blow-up criteria and a theorem on positivity, building on the theory of critical spaces of Agresti and Veraar~\cite{AV1,AV2,AVrd}. Sections~\ref{sec:critical} and~\ref{sec:euler} are deterministic and finite-dimensional counterparts of these two themes: a fixed point in a critical space, and positivity. References to~\cite{AGV} are to the third version of the preprint.
+
+\subsection*{Contents}
+We give short proofs, with explicit constants, of some of the analytic ingredients, and verify them in Lean~4 with Mathlib.
+\begin{enumerate}[label=(\roman*)]
+\item Section~\ref{sec:young} contains the convolution inequality for kernels in weak Lebesgue spaces, due to O'Neil~\cite{ONeil} and Hunt~\cite{Hunt} in the setting of Lorentz spaces (see also~\cite{Blozinski}, and \cite[Theorem~1.4.25]{Grafakos} as cited in~\cite{AGV}); for the Riesz kernels $\norm x^{-d/r}$ this is the Hardy--Littlewood--Sobolev inequality \cite{HL28,Sob38,Hed72}. The proof truncates the kernel and the function at levels depending on the height, as in the proof of the Marcinkiewicz theorem; done in one step this gives an explicit constant. The weak norms of $\abs{x}^{-d/r}$ and of the heat kernel are computed or estimated, and the exponent relation is shown to be necessary.
+\item Section~\ref{sec:gauss} derives the $\gamma$-Young inequality of~\cite{AGV}. The argument is that of~\cite{AGV}: by Bessel's inequality the square function is dominated by a convolution. That the inequality holds on locally compact abelian groups is observed in~\cite[Remark~3.4]{AGV}.
+\item Section~\ref{sec:colour} treats coloured series. The estimate of~\cite{AGV} is proved there by complex interpolation. We use a Hausdorff--Young inequality with weights for the coefficients with respect to $(f_n)$, which goes back to Marcinkiewicz and Zygmund~\cite{MZ} (see also Bullen~\cite{Bullen1,Bullen2}), and then the inequality of Section~\ref{sec:young}. The weighted condition on the colouring first appeared, according to~\cite[Section~1]{AGV}, in the work of Cerrai~\cite{Cerrai}, where it is combined with Hölder's inequality in the same way as here (Hypothesis~1 and (3.3) in the preprint version of~\cite{Cerrai}). The necessity of the relation between the exponents and the failure of the unweighted estimate are, for $\R^d$, results of~\cite[Propositions~4.3 and~5.2]{AGV}; we give a variant with explicit test functions.
+\item Section~\ref{sec:critical} concerns a deterministic equation: a contraction argument for $u=a+K*f(u)$ and, as an example, the semilinear heat equation in integrated form in $L^P(\R\times\R^d)$ with the critical exponent $P=\frac{(d+2)(h-1)}2$. Results of this kind are classical, see Fujita~\cite{Fujita}, Weissler~\cite{Weissler} and Giga~\cite{Giga}.
+\item Section~\ref{sec:euler} concerns finite systems: for a quasi-positive drift and a multiplicative noise which vanishes on the faces of the cone, we estimate the negative part of the Euler scheme.
+\end{enumerate}
+
+\subsection*{Scope}
+The stochastic convolution, the stochastic integral and It\^o's formula do not occur in this paper; in particular it contains no well-posedness or positivity theorem for stochastic partial differential equations. The estimates for Gaussian series are stated for operators given by convolution kernels on the whole group. Of~\cite{AGV} the following are not treated: the spaces $H^{-s,q}(\mathcal O)$ on open sets $\mathcal O$ and their inhomogeneous range \cite[Theorem~4.1]{AGV}; the necessity of the relation between the exponents for smooth functions with compact support in $\mathcal O$ \cite[Proposition~4.3]{AGV}, of which we prove a variant with indicator functions of balls in the whole space; the necessity of $\frac1\eta-\frac1\zeta<\frac12$ \cite[Proposition~4.12]{AGV}; the endpoint cases of the $\gamma$-Young inequality; and the unweighted estimates of Section~5 there.
+
+\subsection*{Formalisation}
+All theorems, propositions, lemmas and corollaries below are formalised in Lean~4 (v4.36.0) with Mathlib~\cite{Mathlib}; each formal statement is the statement printed here, and nothing is assumed beyond Mathlib. Remarks are not formalised unless a Lean name is given. Among earlier formal developments, the library Tau~Ceti~\cite{TauCeti} (revision \texttt{a6aa384}, 22 December 2026) contains the Hardy--Littlewood--Sobolev inequality for the Riesz potential on finite-dimensional normed spaces (\nolinkurl{TauCeti.exists_eLpNorm_rieszPotential_le} in \nolinkurl{MeasureTheory/Integral/RieszPotential/Basic.lean}, via Hedberg's proof, without an explicit constant), which is the Riesz-kernel case of Theorem~\ref{thm:young}, as well as a Duhamel fixed-point scheme in scale-invariant $L^q$-norms (\nolinkurl{Analysis/ODE/WeaklySingular/Lp.lean}), heat kernel $L^r$-norms, weak $L^p$ and Lorentz spaces, strong-norm Young's inequality, an It\^o integral and second moments of linear scalar Euler--Maruyama schemes. The Carleson project~\cite{Carleson} contains operators of weak type, real interpolation, interpolation of Lorentz spaces and strong-norm Young's inequality; Brownian motion was formalised in~\cite{BM} and an It\^o integral in~\cite{Coelho}. We did not find in these libraries the general weak-kernel Young inequality with an explicit constant on groups, nor the estimates of Sections~\ref{sec:gauss}, \ref{sec:colour} and~\ref{sec:euler}.
+
+\section{Convolution with a kernel in a weak Lebesgue space}\label{sec:young}
+
+\subsection*{Setting}
+Let $G$ be an abelian group with a $\sigma$-algebra for which addition and inversion are measurable, and let $\mu$ be an s-finite measure on $G$ which is invariant under translations and under $x\mapsto-x$. Haar measure on a second countable locally compact abelian group, in particular Lebesgue measure on $\R^d$, is an example. Functions in this section are measurable with values in $[0,\infty]$, and
+\[
+(F*V)(x)=\int_GF(x-y)V(y)\dd\mu(y).
+\]
+We say that $\weak{F}{p}\le A$ if $\mu\{F>t\}\le(A/t)^p$ for all $t>0$.
+\leannote{\lean{WeakBound}, \lean{pconv}, \lean{measurable_pconv}}
+
+\begin{lemma}\label{lem:trunc}
+Let $\weak Fp\le1$ and $s>0$. If $p>1$, then $\int_{\{F>s\}}F\dd\mu\le\frac p{p-1}s^{1-p}$. If $0<p<q$, then $\int_{\{F\le s\}}F^q\dd\mu\le\frac q{q-p}s^{q-p}$.
+\end{lemma}
+\begin{proof}
+In the first case $\int_{\{F>s\}}F=\int_0^\infty\mu\{F>\max(t,s)\}\dd t\le s\cdot s^{-p}+\int_s^\infty t^{-p}\dd t$. In the second case $\int_{\{F\le s\}}F^q=q\int_0^\infty t^{q-1}\mu\{t<F\le s\}\dd t\le q\int_0^st^{q-1-p}\dd t$.
+\end{proof}
+\leannote{\lean{lintegral_high_le}, \lean{lintegral_low_le}, with the auxiliary integrals \lean{lintegral_Ioc_rpow}, \lean{lintegral_Ioi_rpow}, \lean{setLIntegral_below}, \lean{below_ofReal}, \lean{lintegral_below_rpow}, \lean{lintegral_rpow_eq_meas_lt}}
+
+\begin{theorem}\label{thm:young}
+Let $p_1,p_2>1$ and $P>0$ satisfy
+\begin{equation}\label{rel}
+\frac1P+1=\frac1{p_1}+\frac1{p_2},
+\end{equation}
+and let $\weak F{p_1}\le A$ with $A>0$. Then $\norm{F*V}_{L^P}\le C\,A\,\norm V_{L^{p_2}}$, where
+\[
+C=\Bigl(\frac{p_2}{2(p_2-1)}\,B^{-p_2}\Bigr)^{1/P},\qquad B=\frac{1-1/p_1}4\Bigl(\frac{4P}{p_1}\Bigr)^{-P(1-1/p_1)}.
+\]
+\end{theorem}
+\begin{proof}
+By homogeneity we may assume $A=1$ and $\norm V_{p_2}\le1$; the cases $\norm V_{p_2}\in\{0,\infty\}$ are trivial. Put $\kappa=P/p_1$ and $q=p_2/(p_2-1)$. By \eqref{rel}, $\frac1q=\frac1{p_1}-\frac1P$, hence $1-\frac{p_1}q=\frac1\kappa$; in particular $p_1<q$ and $\kappa\ge1$. Fix $t>0$, let $s=(t/4\kappa)^\kappa$ and $b=Bt^{P/p_2}$, and split $F=F_0+F_1$, $V=V_0+V_1$, where $F_1=F\1_{\{F>s\}}$ and $V_1=V\1_{\{V>b\}}$.
+
+By Hölder's inequality and Lemma~\ref{lem:trunc}, $F_0*V\le\norm{F_0}_q\le\bigl(\kappa s^{q-p_1}\bigr)^{1/q}=\kappa^{1/q}s^{1/\kappa}\le\kappa\cdot\frac t{4\kappa}=\frac t4$. Also $\norm{F_1}_1\le\frac{p_1}{p_1-1}s^{1-p_1}$, and since $\kappa(p_1-1)=P(1-\frac1{p_1})$ and $1+P(1-\frac1{p_1})=\frac P{p_2}$, the definition of $B$ says that $b\,\frac{p_1}{p_1-1}\,s^{1-p_1}=\frac t4$. Hence $F_1*V_0\le b\norm{F_1}_1\le\frac t4$, and $F*V>t$ implies $F_1*V_1>\frac t2$. By Chebyshev's inequality
+\[
+\mu\{F*V>t\}\le\frac2t\norm{F_1}_1\norm{V_1}_1\le\frac1{2b}\int_{\{V>b\}}V\dd\mu .
+\]
+We multiply by $Pt^{P-1}$ and integrate. By Tonelli's theorem, since $P-\frac P{p_2}=P(1-\frac1{p_2})$,
+\[
+\int(F*V)^P\dd\mu\le\frac P{2B}\int V\int_0^{(V/B)^{p_2/P}}t^{P-\frac P{p_2}-1}\dd t\dd\mu=\frac{p_2}{2(p_2-1)}B^{-p_2}\int V^{p_2}\dd\mu.\qedhere
+\]
+\end{proof}
+\leannote{\lean{weak_young}; the constants are \lean{levelConst} and \lean{youngConst}, positive by \lean{levelConst_pos} and \lean{youngConst_pos}; the steps are \lean{lintegral_pconv}, \lean{pconv_le_holder}, \lean{pconv_le_sup}, \lean{meas_pconv_le}, \lean{lintegral_pconv_rpow_le_one}, \lean{weakBound_const_mul}}
+
+\begin{remark}\label{rem:gap}
+The inequality $p_2<P$ follows from \eqref{rel} and $p_1>1$: the relation says that $\frac1{p_2}-\frac1P=1-\frac1{p_1}$. We have not tried to optimise the constant.
+\leannote{\lean{exponent_gap}}
+\end{remark}
+
+\subsection*{Kernels on finite-dimensional spaces}
+Let $E$ be a normed space of finite dimension $d\ge1$ with a Haar measure $\mu$, and let $\omega=\mu(B(0,1))$, so that $\mu(B(0,R))=\omega R^d$. The norm is arbitrary; for the Euclidean norm and Lebesgue measure this is $\R^d$.
+\leannote{\lean{unitVol}, \lean{unitVol_nonneg}, \lean{unitVol_pos}, \lean{measure_ball_eq}}
+
+\begin{proposition}\label{prop:riesz}
+Let $r>0$ and $k_r(x)=\norm x^{-d/r}$. Then $\mu\{k_r>t\}=\omega t^{-r}$ for all $t>0$. Thus $\weak{k_r}r\le\omega^{1/r}$, while $\int k_r^r\dd\mu=\infty$.
+\end{proposition}
+\begin{proof}
+Up to the origin, which has measure zero, $\{k_r>t\}$ is the ball of radius $t^{-r/d}$. The last assertion follows from $\int k_r^r=r\int_0^\infty t^{r-1}\omega t^{-r}\dd t$.
+\end{proof}
+\leannote{\lean{powerKernel}, \lean{measurable_powerKernel}, \lean{powerKernel_nonneg}, \lean{powerKernel_superlevel}, \lean{measure_powerKernel_superlevel}, \lean{weakBound_powerKernel}, \lean{powerKernel_not_strong}}
+
+Combined with Theorem~\ref{thm:young}, Proposition~\ref{prop:riesz} yields the Hardy--Littlewood--Sobolev inequality \cite{HL28,Sob38,Hed72} with an explicit constant.
+
+\begin{proposition}\label{prop:nec}
+Let $p_1,p_2,P>0$, and suppose that for some $C<\infty$ the inequality $\norm{F*V}_{L^P}\le CA\norm V_{L^{p_2}}$ holds for all measurable $F,V\ge0$ on $E$ with $\weak F{p_1}\le A$. Then \eqref{rel} holds.
+\end{proposition}
+\begin{proof}
+Take $F=V=\1_{B(0,R)}$ and $u=R^d$. Then $\weak F{p_1}\le(\omega u)^{1/p_1}$, and $F*V\ge\omega u2^{-d}$ on $B(0,R/2)$, because $B(x,R)\cap B(0,R)$ contains $B(0,R/2)$ for such $x$. We obtain $c\,u^{P+1}\le c'u^{P/p_1+P/p_2}$ for all $u>0$ with $c>0$, which forces the exponents to agree.
+\end{proof}
+\leannote{\lean{weak_young_exponents_necessary}, using \lean{exponents_eq_of_forall_le}, \lean{pconv_ball_ge}, \lean{weakBound_ball}}
+
+For the heat equation let $k(t,x)=(4\pi t)^{-d/2}e^{-\norm x^2/4t}$ for $t>0$ and $k(t,x)=0$ for $t\le0$. For the Euclidean norm and Lebesgue measure this is the heat kernel; the next estimate holds for every norm.
+
+\begin{proposition}\label{prop:heat}
+On $\R\times E$ with the product measure, $\weak k{(d+2)/d}\le K_d$ with $K_d=\Bigl(\frac{\omega}{4\pi}\bigl(\frac d{2\pi}\bigr)^{d/2}\Bigr)^{d/(d+2)}$.
+\end{proposition}
+\begin{proof}
+Let $\sigma>0$ and $k(t,x)>\sigma$. Then $\tau=4\pi t\sigma^{2/d}<1$ and $\norm x^2<2dt\log\frac1\tau=\frac d{2\pi}\sigma^{-2/d}\tau\log\frac1\tau\le\frac d{2\pi}\sigma^{-2/d}$. The superlevel set is thus contained in the product of an interval of length $\sigma^{-2/d}/4\pi$ and a ball of radius $\sigma^{-1/d}\sqrt{d/2\pi}$, whose measure is $(K_d/\sigma)^{(d+2)/d}$.
+\end{proof}
+\leannote{\lean{heatKernel}, \lean{heatKernel_nonneg}, \lean{measurable_heatKernel}, \lean{rpow_le_mul_exp}, \lean{heatKernel_superlevel}, \lean{heatConst}, \lean{heatConst_pos}, \lean{weakBound_heatKernel}}
+
+\section{Gaussian series}\label{sec:gauss}
+
+Let $(\gamma_i)_{i\in I}$ be independent standard Gaussian variables on a probability space, with $I$ countable, let $\Phi_i\colon G\to\R$ be measurable and $q>0$. For finite $s\subset I$ put
+\[
+M_q(s)=\E\,\Bigl\lVert\sum_{i\in s}\gamma_i\Phi_i\Bigr\rVert_{L^q}^q,\qquad m_q=\E\abs{\gamma}^q<\infty .
+\]
+We say that the series $\sum\gamma_i\Phi_i$ \emph{converges in $L^q$ with bound $B$} if $M_q(s)\le B$ for all finite $s$, and for every $\varepsilon>0$ there is a finite $s_0$ with $M_q(s)\le\varepsilon$ for all finite $s$ disjoint from $s_0$. For $q\ge1$ the second property is the Cauchy criterion for the net of partial sums in $L^q(\Omega;L^q(G))$. If $q\ge1$ and $(f_i)$ is an orthonormal system, this convergence is equivalent, by the Kahane--Khintchine inequalities, to the assertion that $f_i\mapsto\Phi_i$ extends to a $\gamma$-radonifying operator from the closed linear span of $(f_i)$ to $L^q(G)$; for these operators~\cite{AGV} refers to~\cite[Chapter~9]{HNVW}.
+\leannote{\lean{IsGaussianFamily}, \lean{exists_isGaussianFamily}, \lean{gaussMoment}, \lean{gaussMoment_ne_top}, \lean{seriesMoment}, \lean{SeriesBound}}
+
+\begin{lemma}\label{lem:square}
+$M_q(s)=m_q\int_G\bigl(\sum_{i\in s}\Phi_i^2\bigr)^{q/2}\dd\mu$. If $\sum_{i\in s}\Phi_i^2\le M$ pointwise for all finite $s$ and $\int M^{q/2}\dd\mu<\infty$, then $\sum\gamma_i\Phi_i$ converges in $L^q$ with bound $m_q\int M^{q/2}\dd\mu$.
+\end{lemma}
+\begin{proof}
+For fixed $x$ the variable $\sum_{i\in s}\gamma_i\Phi_i(x)$ is centred Gaussian with variance $\sum_{i\in s}\Phi_i(x)^2$; the identity follows by Tonelli's theorem. The second assertion follows by dominated convergence applied to the tails of $\sum_i\Phi_i^2$.
+\end{proof}
+\leannote{\lean{hasLaw_gaussian_sum}, \lean{lintegral_gaussianReal_rpow}, \lean{lintegral_gaussian_sum}, \lean{seriesMoment_eq}, \lean{seriesBound_of_squareFunction}}
+
+For measurable $K,g\colon G\to\R$ and $f\in L^2(G)$ put $T_{K,g}f(x)=\int K(x-y)g(y)f(y)\dd\mu(y)$ if the integral converges absolutely, and $T_{K,g}f(x)=0$ otherwise. Under the hypotheses of Theorems~\ref{thm:gamma} and~\ref{thm:colour} and of Proposition~\ref{prop:trace} it converges absolutely for almost every $x$.
+\leannote{\lean{youngOp}, \lean{youngOp_eq_intOp}, \lean{measurable_youngOp}}
+
+\begin{lemma}\label{lem:reduction}
+Let $0<p<r$, $p<\eta$, $q>0$, $c\ge0$, $\frac1q+\frac1p=\frac1r+\frac1\eta$, let $\weak Kr\le A$ with $A>0$, and let $g\in L^\eta$. If
+\begin{equation}\label{pointwise}
+\sum_{i\in s}\Phi_i(x)^2\le c\,\bigl(\abs K^p*\abs g^p\bigr)(x)^{2/p}
+\end{equation}
+for all $x$ and all finite $s$, then $\sum\gamma_i\Phi_i$ converges in $L^q$ with bound $m_q\,c^{q/2}(C\,A^p)^{q/p}\norm g_{L^\eta}^q$, where $C$ is the constant of Theorem~\ref{thm:young} for the exponents $(\frac rp,\frac\eta p,\frac qp)$.
+\end{lemma}
+\begin{proof}
+The function $\abs K^p$ has weak norm of order $\frac rp$ at most $A^p$, and $\frac pq+1=\frac pr+\frac p\eta$. Theorem~\ref{thm:young} bounds the integral of $(\abs K^p*\abs g^p)^{q/p}$, and Lemma~\ref{lem:square} applies.
+\end{proof}
+\leannote{\lean{weakBound_rpow}, \lean{seriesBound_of_pconv}}
+
+\begin{theorem}[Agresti, Germ, Veraar~\cite{AGV}]\label{thm:gamma}
+Let $r,\eta>2$ and $q>0$ satisfy $\frac1q+\frac12=\frac1r+\frac1\eta$, let $\weak Kr\le A$ with $A>0$, and let $g\in L^\eta(G)$. Then for every orthonormal family $(f_i)$ in $L^2(G)$ the series $\sum\gamma_iT_{K,g}f_i$ converges in $L^q$ with bound $m_q(C\,A^2)^{q/2}\norm g_{L^\eta}^q$, where $C$ is the constant of Theorem~\ref{thm:young} for the exponents $(\frac r2,\frac\eta2,\frac q2)$.
+\end{theorem}
+\begin{proof}
+By Bessel's inequality $\sum_{i\in s}T_{K,g}f_i(x)^2\le\int K(x-y)^2g(y)^2\dd\mu(y)$, which is \eqref{pointwise} with $p=2$ and $c=1$.
+\end{proof}
+The relation between the exponents implies $q>2$, because $\frac1r+\frac1\eta<1$.
+\leannote{\lean{weak_gamma_young}, with \lean{memLp_two_of_lintegral}, \lean{ofReal_norm_toLp_sq}, \lean{inner_toLp_eq}, \lean{bessel}, \lean{pconv_two_eq}}
+
+For a complete system nothing is lost in this argument.
+
+\begin{proposition}\label{prop:parseval}
+Let $(f_i)$ be an orthonormal basis of $L^2(G)$, and suppose that $\int(K^2*g^2)^{q/2}\dd\mu<\infty$. Then $\sup_sM_q(s)=m_q\int_G(K^2*g^2)^{q/2}\dd\mu$ for the series $\sum\gamma_iT_{K,g}f_i$.
+\end{proposition}
+\begin{proof}
+Parseval's identity and monotone convergence.
+\end{proof}
+\leannote{\lean{parseval}, \lean{iSup_seriesMoment_eq}}
+
+\section{Coloured series}\label{sec:colour}
+
+\begin{lemma}\label{lem:hy}
+Let $(f_i)$ be an orthonormal family in $L^2(G)$ with $\abs{f_i}\le w_i$ almost everywhere, $w_i>0$. Let $1<p<2$, $p'=\frac p{p-1}$, and let $k$ be measurable with $\int\abs k^p\dd\mu\le j$, $j>0$. Then
+\begin{equation}\label{hy}
+\sum_iw_i^2\Bigl(\frac1{w_i}\Bigl|\int kf_i\dd\mu\Bigr|\Bigr)^{p'}\le\frac{2^{p'}p'}{p'-2}\,j^{p'-1}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $a_i=\int kf_i$, $t>0$ and $l=(t/2j)^{-1/(p-1)}$. Split $k=k_0+k_1$, where $k_0=k\1_{\{\abs k\le l\}}$. Then $\int\abs{k_1}\le l^{1-p}j=\frac t2$, so $\abs{\int k_1f_i}\le\frac t2w_i$, and $\abs{a_i}>tw_i$ implies $\abs{\int k_0f_i}>\frac t2w_i$. By Bessel's inequality
+\[
+\sum_{i:\,\abs{a_i}>tw_i}w_i^2\le\frac4{t^2}\int_{\{\abs k\le l\}}\abs k^2\dd\mu .
+\]
+We multiply by $p't^{p'-1}$ and integrate. Since $\abs k\le l$ means $t\le2j\abs k^{-(p-1)}$, the right-hand side becomes
+\[
+4p'\int\abs k^2\int_0^{2j\abs k^{-(p-1)}}t^{p'-3}\dd t\dd\mu=\frac{4p'(2j)^{p'-2}}{p'-2}\int\abs k^{2-(p-1)(p'-2)}\dd\mu,
+\]
+and $2-(p-1)(p'-2)=p$.
+\end{proof}
+\leannote{\lean{weighted_hausdorff_young}, with \lean{le_rpow_mul_rpow}, \lean{sq_le_rpow_mul_rpow}, \lean{coefficient_distribution}}
+
+This is the weighted form of the Hausdorff--Young inequality due to Marcinkiewicz and Zygmund~\cite{MZ}; the constant plays no role here.
+
+\begin{theorem}\label{thm:colour}
+Let $(f_i)$ be orthonormal in $L^2(G)$ with $\abs{f_i}\le w_i$, $w_i>0$, let $2<\zeta<\infty$ and $\sum_i\abs{\mu_i}^\zeta w_i^2\le M^\zeta$, $M>0$. Put $\frac1p=\frac12+\frac1\zeta$. Let $r,\eta>p$ and $q>0$ satisfy
+\begin{equation}\label{relcol}
+\frac1q+\frac12+\frac1\zeta=\frac1r+\frac1\eta,
+\end{equation}
+let $\weak Kr\le A$ with $A>0$, and let $g\in L^\eta(G)$. Then $\sum\gamma_i\mu_iT_{K,g}f_i$ converges in $L^q$ with bound $m_q(c_\zeta M^2)^{q/2}(CA^p)^{q/p}\norm g_{L^\eta}^q$, where $C$ is the constant of Theorem~\ref{thm:young} for the exponents $(\frac rp,\frac\eta p,\frac qp)$ and $c_\zeta=\bigl(2^{2\zeta/(\zeta-2)}\frac\zeta2\bigr)^{(\zeta-2)/\zeta}$.
+\end{theorem}
+\begin{proof}
+Here $p=\frac{2\zeta}{\zeta+2}$, $p'=\frac{2\zeta}{\zeta-2}$ and $\frac{p'}{p'-2}=\frac\zeta2$. Fix $x$, let $k(y)=K(x-y)g(y)$ and $a_i=\int kf_i$. By Hölder's inequality with the exponents $\frac\zeta2$ and $\frac{p'}2$, and since $\frac4\zeta+\frac4{p'}=2$,
+\[
+\sum_{i\in s}\mu_i^2a_i^2=\sum_{i\in s}\bigl(\mu_i^2w_i^{4/\zeta}\bigr)\Bigl(\frac{a_i^2}{w_i^2}w_i^{4/p'}\Bigr)\le\Bigl(\sum_{i\in s}\abs{\mu_i}^\zeta w_i^2\Bigr)^{2/\zeta}\Bigl(\sum_{i\in s}w_i^2\Bigl(\frac{\abs{a_i}}{w_i}\Bigr)^{p'}\Bigr)^{2/p'}.
+\]
+By Lemma~\ref{lem:hy} this is at most $M^2c_\zeta\norm k_{L^p}^2$, which is \eqref{pointwise} with $c=c_\zeta M^2$.
+\end{proof}
+\leannote{\lean{coloured_gamma_young}, with \lean{colourConst}, \lean{colourConst_nonneg}, \lean{coloured_squareFunction}, \lean{pconv_rpow_eq}}
+
+\begin{proposition}\label{prop:trace}
+Let $f_i\in L^2(G)$, $\abs{f_i}\le w_i$, $w_i>0$, and $\sum_i\mu_i^2w_i^2\le M^2$, $M\ge0$. Let $r,\eta>1$, $q>0$ satisfy $\frac1q+1=\frac1r+\frac1\eta$, let $\weak Kr\le A$ with $A>0$, and let $g\in L^\eta(G)$. Then $\sum\gamma_i\mu_iT_{K,g}f_i$ converges in $L^q$ with bound $m_qM^q(CA)^q\norm g^q_{L^\eta}$, where $C$ is the constant of Theorem~\ref{thm:young} for $(r,\eta,q)$. The functions $f_i$ need not be orthogonal.
+\end{proposition}
+\begin{proof}
+Here $\abs{T_{K,g}f_i}\le w_i\,\abs K*\abs g$, which gives \eqref{pointwise} with $p=1$ and $c=M^2$.
+\end{proof}
+\leannote{\lean{trace_class_gamma_young}}
+
+For $\zeta=2$ this is the case $p=1$ of the scale, and for $\zeta=\infty$, that is $p=2$, one has Theorem~\ref{thm:gamma}. The kernels $\norm x^{\sigma-d}$ belong to weak $L^r$ with $r=\frac d{d-\sigma}$, and \eqref{relcol} becomes the condition of~\cite{AGV}.
+
+\begin{corollary}[cf.~{\cite[Theorem~4.2]{AGV}}]\label{cor:riesz}
+Let $E$ be a normed space of finite dimension $d$ with a Haar measure $\mu$, $0<\sigma<d$, $2<\zeta<\infty$ and $0<\eta<q$, and suppose that
+\begin{equation}\label{sharp}
+\frac\sigma d+\frac1q=\frac1\eta+\frac12-\frac1\zeta,\qquad\frac1\eta-\frac1\zeta<\frac12 .
+\end{equation}
+Then there is a constant $C$, depending only on $\sigma,\eta,q,\zeta$, $E$ and $\mu(B(0,1))$, such that for all $(f_i)$, $(w_i)$, $(\mu_i)$, $M$ as in Theorem~\ref{thm:colour} and all $g\in L^\eta(E)$ the series $\sum\gamma_i\mu_i\norm\cdot^{\sigma-d}*(gf_i)$ converges in $L^q$ with bound $C\,M^q\norm g^q_{L^\eta}$.
+\end{corollary}
+\begin{proof}
+With $\frac1r=1-\frac\sigma d$ the first condition is \eqref{relcol}. The second says that $\eta>p$, and $\frac1p-\frac1r=\frac1\eta-\frac1q>0$ says that $r>p$. Now use Proposition~\ref{prop:riesz}.
+\end{proof}
+\leannote{\lean{coloured_riesz}}
+
+\begin{remark}
+On $\R^d$ the kernel $\abs x^{\sigma-d}$ is, up to a constant, that of $(-\Delta)^{-\sigma/2}$, so the corollary is an estimate in the homogeneous space $\dot H^{-\sigma,q}$. For $2<\zeta<\infty$ the conditions \eqref{sharp} (which imply $\eta>p>1$) are those of \cite[Theorem~4.2]{AGV}. The identification of the kernel is not formalised.
+\end{remark}
+
+\subsection*{Necessity}
+For a series with a single term, $f_1=f$, $w_1=w$, $\mu_1=1$, one has $M=w^{2/\zeta}$.
+
+\begin{theorem}[cf.~{\cite[Proposition~4.3]{AGV}}]\label{thm:nec}
+Let $r>1$, $\eta,q>0$, $\theta\in\R$, and let $K(x)=\norm x^{-d/r}$ on $E$. Suppose that there is a constant $C$ with
+\begin{equation}\label{rankone}
+\norm{T_{K,g}f}_{L^q}\le C\,w^\theta\norm g_{L^\eta}
+\end{equation}
+for all $w>0$, all $f\in L^2(E)$ with $\norm f_2=1$ and $\abs f\le w$, and all measurable $g$. Then $\frac1q+\frac12+\frac\theta2=\frac1r+\frac1\eta$.
+\end{theorem}
+\begin{proof}
+Let $R>0$, $u=R^d$, $g=\1_{B(0,R)}$, $w=(\omega u)^{-1/2}$ and $f=w\1_{B(0,R)}$. For $x\in B(0,R)$ we have $T_{K,g}f(x)\ge(2R)^{-d/r}w\,\omega u$. Hence \eqref{rankone} gives $c\,u^{-\frac1r+\frac12+\frac1q}\le c'u^{-\frac\theta2+\frac1\eta}$ for all $u>0$, with $c>0$.
+\end{proof}
+\leannote{\lean{coloured_exponents_necessary}}
+
+For $\theta=\frac2\zeta$ this is \eqref{relcol}. In \cite[Proposition~4.3]{AGV} the estimate is assumed only for smooth $f$ and $g$ with compact support, and the inhomogeneous spaces on open sets are treated as well; in this respect that result is stronger. The proof there also uses scaling. For $\theta=0$, that is, if $(\mu_i)$ is measured in $\ell^\zeta$ without weights, the relation does not contain $\zeta$, and we obtain the following.
+
+\begin{corollary}[cf.~{\cite[Proposition~5.2]{AGV}}]\label{cor:unweighted}
+If $r>1$, $\eta,q>0$, $0<\zeta<\infty$ and \eqref{relcol} holds, then no estimate $\norm{T_{K,g}f}_{L^q}\le C\norm g_{L^\eta}$ holds for all normalised $f\in L^2(E)$ and all measurable $g$.
+\end{corollary}
+\begin{proof}
+By Theorem~\ref{thm:nec} with $\theta=0$ the estimate implies $\frac1q+\frac12=\frac1r+\frac1\eta$, which contradicts \eqref{relcol}.
+\end{proof}
+\leannote{\lean{unweighted_colouring_fails}}
+
+The same proof shows that, under \eqref{relcol}, the estimate \eqref{rankone} with $\theta=0$ fails already if only bounded $f$ are admitted. Hence the weights cannot be omitted in Corollary~\ref{cor:riesz}. The unweighted case is studied in detail in Section~5 of~\cite{AGV}. The second condition in \eqref{sharp} is also necessary \cite[Proposition~4.12]{AGV}.
+
+\section{A critical integral equation without noise}\label{sec:critical}
+
+\begin{lemma}\label{lem:fixed}
+Let $Z$ be a Banach space, $h>1$, $M\ge0$, $\rho>0$, and let $N\colon Z\to Z$ satisfy $N(0)=0$ and
+\[
+\norm{N(u)-N(v)}\le M\bigl(\norm u^{h-1}+\norm v^{h-1}\bigr)\norm{u-v}.
+\]
+If $4M\rho^{h-1}\le1$ and $\norm a\le\frac\rho2$, then $u=a+N(u)$ has exactly one solution with $\norm u\le\rho$. It belongs to every closed set $S\ni0$ with $a+N(S)\subseteq S$.
+\end{lemma}
+\begin{proof}
+On the ball of radius $\rho$ the map $u\mapsto a+N(u)$ has Lipschitz constant at most $2M\rho^{h-1}\le\frac12$, and it maps the ball into itself. The solution is the limit of the iterates of $0$, which lie in $S$.
+\end{proof}
+\leannote{\lean{critical_fixedPoint}}
+
+Let $f\colon\R\to\R$ satisfy, with $h>1$ and $L\ge0$,
+\begin{equation}\label{power}
+f(0)=0,\qquad\abs{f(u)-f(v)}\le L\bigl(\abs u^{h-1}+\abs v^{h-1}\bigr)\abs{u-v}.
+\end{equation}
+For example, $f(u)=\abs u^h$ satisfies this with $L=h$.
+\leannote{\lean{PowerLipschitz}, \lean{PowerLipschitz.continuous}, \lean{rpow_sub_rpow_le}, \lean{powerLipschitz_abs_rpow}}
+
+\begin{proposition}\label{prop:integral}
+Let $\weak K{p_1}\le A$ with $p_1>1$, $A>0$, let $f$ satisfy \eqref{power}, and let $h<P$ and $\frac1P+1=\frac1{p_1}+\frac hP$. Let $C$ be the constant of Theorem~\ref{thm:young} for $(p_1,\frac Ph,P)$ and let $4CAL\rho^{h-1}\le1$, $\rho>0$. Let $D\subseteq G$ be measurable and $a\in L^P(G)$ with $\norm{\1_Da}_P\le\frac\rho2$. Then
+\[
+u=\1_D\Bigl(a+\int_GK(\cdot-y)f(u(y))\dd\mu(y)\Bigr)
+\]
+has exactly one solution $u\in L^P(G)$ with $\norm u_P\le\rho$. If $a\ge0$, $K\ge0$ and $f\ge0$ on $[0,\infty)$, then $u\ge0$.
+\end{proposition}
+\begin{proof}
+By Hölder's inequality $\norm{f(u)-f(v)}_{P/h}\le L(\norm u_P^{h-1}+\norm v_P^{h-1})\norm{u-v}_P$. Theorem~\ref{thm:young} maps $L^{P/h}$ to $L^P$, so Lemma~\ref{lem:fixed} applies with $M=CAL$. For the last statement let $S$ be the cone of nonnegative functions.
+\end{proof}
+\leannote{\lean{critical_integral_equation}, with \lean{intOp}, \lean{enorm_intOp_le}, \lean{pconv_congr}, \lean{stronglyMeasurable_intOp}, \lean{lintegral_enorm_intOp_le}, \lean{ae_integrable_intOp}, \lean{eLpNorm_intOp_le}, \lean{eLpNorm_nonlinearity_sub_le}}
+
+By Proposition~\ref{prop:heat} this applies to the heat kernel $k$, with $p_1=\frac{d+2}d$. The relation between the exponents becomes $P=\frac{(d+2)(h-1)}2$, and $h<P$ becomes $h>1+\frac2d$, which is Fujita's condition~\cite{Fujita}.
+\leannote{\lean{criticalExponent}, \lean{lt_criticalExponent}, \lean{criticalExponent_relation}}
+
+\begin{theorem}\label{thm:heat}
+Let $h>1+\frac2d$ and $P=\frac{(d+2)(h-1)}2$, let $f$ satisfy \eqref{power}, and let $\rho>0$ satisfy $4CK_dL\rho^{h-1}\le1$, where $C$ is the constant of Theorem~\ref{thm:young} for $(\frac{d+2}d,\frac Ph,P)$. Let $a\in L^P(\R\times E)$.
+\begin{enumerate}[label=(\alph*)]
+\item If $D\subseteq\R\times E$ is measurable and $\norm{\1_Da}_P\le\frac\rho2$, then the equation
+\begin{equation}\label{heat}
+u(t,x)=\1_D(t,x)\Bigl(a(t,x)+\int_{\R\times E}k(t-s,x-y)f(u(s,y))\dd s\dd\mu(y)\Bigr)
+\end{equation}
+has exactly one solution $u$ in the ball of radius $\rho$ of $L^P(\R\times E)$.
+\item For arbitrary $a$ there is $T>0$ such that this holds for $D=(0,T)\times E$.
+\item If $a\ge0$ and $f\ge0$ on $[0,\infty)$, then $u\ge0$ in both cases.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Only (b) needs a proof: $\norm{\1_{(0,T)\times E}a}_P\to0$ as $T\to0$ by dominated convergence.
+\end{proof}
+\leannote{\lean{heatYoungConst}, \lean{heat_equation_critical}, \lean{heat_equation_local}. In Lean the inequality $P\ge1$, which follows from $P>h>1$, appears as an instance argument, as required for the norm of $L^P$}
+
+\begin{remark}
+On $\R^d$, and for $D=(0,T)\times\R^d$, equation \eqref{heat} with $a(t)=e^{t\Delta}u_0$ is the integrated form of $\partial_tu=\Delta u+f(u)$, $u(0)=u_0$. The norm of $a$ in $L^P(\R_+\times\R^d)$ and that of $u$ are invariant under the scaling $u\mapsto\lambda^{2/(h-1)}u(\lambda^2t,\lambda x)$. The theorem gives uniqueness only in the ball, and says nothing about continuity in time. An additive forcing term may be included in $a$; for a stochastic forcing one obtains a pathwise statement for given $a\in L^P$, which is not a theory of stochastic equations. For multiplicative noise in critical spaces see~\cite{AGVlocal}, where the growth conditions on the noise coefficient depend on $d$ and $\zeta$.
+\end{remark}
+
+\section{The negative part along the Euler scheme}\label{sec:euler}
+
+\subsection*{The sign of the pairing}
+For $u\in\R$ let $u^-=\max(-u,0)$, so that $u=u^+-u^-$. For a linear equation $u'=Au$ in $\R^n$ one has $\frac{\mathrm d}{\mathrm dt}\abs{u^-}^2=-2\langle Au,u^-\rangle$. Thus $\abs{u^-}$ does not increase if $\langle Au,u^-\rangle\ge0$ for all $u$. (With the convention $u^-=\min(u,0)$ the sign is reversed.)
+\leannote{\lean{np}, \lean{np_nonneg}, \lean{np_of_nonneg}, \lean{np_of_nonpos}, \lean{np_sq_le}, \lean{continuous_np}}
+
+\begin{proposition}\label{prop:sign}
+Let $a_{ij}=a_{ji}\ge0$ for $i,j$ in a finite set, and $(Au)_i=\sum_ja_{ij}(u_j-u_i)$. Then $\langle Au,u^-\rangle\ge0$ for all $u$. For two points, $a_{ij}=1$ and $u=(-1,0)$ the pairing is positive.
+\end{proposition}
+\begin{proof}
+By symmetry $2\langle Au,u^-\rangle=\sum_{i,j}a_{ij}(u_j-u_i)(u_i^--u_j^-)$, and $u\mapsto u^-$ is nonincreasing. In the example $Au=(1,-1)$ and $u^-=(1,0)$.
+\end{proof}
+\leannote{\lean{laplacian_pairing_nonneg}, \lean{laplacian_pairing_pos}}
+
+\subsection*{The scheme}
+Let $I$ be a finite set with $n$ elements, and let $b,g\colon\R^I\to\R^I$ satisfy, with $L,B\ge0$ and $\abs x_1=\sum_j\abs{x_j}$,
+\begin{equation}\label{lip}
+\abs{b_i(x)-b_i(y)}\le L\abs{x-y}_1,\quad\abs{g_i(x)-g_i(y)}\le L\abs{x-y}_1,\quad\max(\abs{b(x)}^2,\abs{g(x)}^2)\le B(1+\abs x^2).
+\end{equation}
+The last inequality follows from the first two for a suitable $B$. Let $(\mathcal F_j)_{j\ge0}$ be a filtration, $\delta\ge0$, and let $\xi_j=(\xi_{j,i})_{i\in I}$ be random vectors such that $\xi_{j,i}$ is $\mathcal F_{j+1}$-measurable, independent of $\mathcal F_j$, and
+\begin{equation}\label{noise}
+\E\xi_{j,i}=0,\qquad\E\xi_{j,i}^2\le\kappa\delta,\qquad\E\xi_{j,i}^4\le\kappa_4\delta^2,
+\end{equation}
+where $\kappa,\kappa_4\ge0$. Nothing is assumed about the correlation of the components. We consider the scheme
+\begin{equation}\label{euler}
+X_{j+1,i}=X_{j,i}+\delta\,b_i(X_j)+g_i(X_j)\,\xi_{j,i},
+\end{equation}
+where $X_0\in L^2$ is $\mathcal F_0$-measurable. For $\xi_{j,i}=W_i((j+1)\delta)-W_i(j\delta)$ with correlated Brownian motions $W_i$ this is the Euler--Maruyama scheme for $\dd X_i=b_i(X)\dd t+g_i(X)\dd W_i$.
+\leannote{\lean{Coefficients}, \lean{sum_abs_sq_le}, \lean{growth_of_lipschitz}, \lean{exists_coefficients}, \lean{continuous_of_lipschitz}, \lean{euler}, \lean{Increment}, \lean{Increment.int1}, \lean{Increment.int2}, \lean{StepNoise}}
+
+\begin{proposition}\label{prop:noise}
+Let $(c_{mi})$ be a finite real matrix. There are a probability space and constants $\kappa,\kappa_4$ such that for every $\delta\ge0$ the vectors $\xi_{j,i}=\sqrt\delta\sum_mc_{mi}\gamma_{j,m}$, with independent standard Gaussian variables $\gamma_{j,m}$ and a suitable filtration, satisfy these conditions.
+\end{proposition}
+\begin{proof}
+Take a countable product of Gaussian measures, and for $\mathcal F_j$ the $\sigma$-algebra of the first $j$ coordinates. Then $\kappa=\sum_i\E Z_i^2$ and $\kappa_4=\sum_i\E Z_i^4$ with $Z_i=\sum_mc_{mi}\gamma_{0,m}$ are admissible.
+\end{proof}
+\leannote{\lean{exists_stepNoise}}
+
+\begin{lemma}\label{lem:moment}
+If $\delta\le1$, then $X_j\in L^2$ and $\E\abs{X_j}^2+1\le(1+\delta(1+2B+\kappa B))^j(\E\abs{X_0}^2+1)$.
+\end{lemma}
+\begin{proof}
+The increment is centred and independent of $\mathcal F_j$. Hence $\E X_{j+1,i}^2\le\E(X_{j,i}+\delta b_i(X_j))^2+\kappa\delta\,\E g_i(X_j)^2$, and $(x+\delta b)^2\le(1+\delta)x^2+2\delta b^2$.
+\end{proof}
+\leannote{\lean{euler_moment}, with \lean{integral_mul_of_indep}, \lean{second_moment_step}, \lean{meanSq}, \lean{meanSq_nonneg}, \lean{measurable_pi_of}, \lean{euler_measurable}, \lean{memLp_of_growth}, \lean{sum_integral_growth}, \lean{one_add_pow_le_exp}}
+
+We now assume that the drift is quasi-positive and that the noise vanishes on the faces of the cone:
+\begin{align}
+&b_i(x)\ge0\quad\text{whenever }x_j\ge0\text{ for all }j\text{ and }x_i=0,\label{qp}\\
+&\abs{g_i(x)}\le L\abs{x_i}.\label{mult}
+\end{align}
+For $g_i(x)=g(x_i)$ with a Lipschitz function $g$, \eqref{mult} means that $g(0)=0$. Conditions of this type are classical, see for instance~\cite{Assing,CPS,Krylov,Kotelenez}; the condition in~\cite{AGVlocal} for systems of stochastic partial differential equations is the analogue of \eqref{qp} together with the vanishing of the noise coefficient for $u_i=0$.
+
+\begin{lemma}\label{lem:drift}
+Under \eqref{lip} and \eqref{qp}, $b_i(x)\ge-L\bigl(x_i^++\sum_jx_j^-\bigr)$.
+\end{lemma}
+\begin{proof}
+Compare $x$ with the point $z$ given by $z_i=0$ and $z_j=x_j^+$ for $j\ne i$.
+\end{proof}
+\leannote{\lean{QuasiPositive}, \lean{drift_lower_bound}}
+
+\begin{theorem}\label{thm:negative}
+Assume \eqref{lip}, \eqref{noise}, \eqref{qp} and \eqref{mult}, and let $\delta\le1$, $\delta L\le\frac12$ and $N\delta\le T$. Then
+\[
+\E\abs{X_N^-}^2\le e^{\alpha T}\Bigl(\E\abs{X_0^-}^2+T\delta\,c\,e^{\beta T}\bigl(\E\abs{X_0}^2+1\bigr)\Bigr),
+\]
+where $\alpha=2Ln+L^2\kappa$, $\beta=1+2B+\kappa B$ and $c=B+2n^2L^2+\frac12L^4\kappa_4$.
+\end{theorem}
+\begin{proof}
+Let $x=X_j$, $y=X_{j+1}$, $\xi=\xi_j$, $S=\sum_jx_j^-$. If $x_i<0$, then $(y_i^-)^2\le y_i^2$, and by Lemma~\ref{lem:drift} $x_ib_i(x)\le L x_i^-S$, so that
+\[
+(y_i^-)^2\le(x_i^-)^2+2\delta Lx_i^-S+\delta^2b_i(x)^2+L^2(x_i^-)^2\xi_i^2+2(x_i+\delta b_i(x))g_i(x)\xi_i .
+\]
+If $x_i\ge0$, then, since $\delta L\le\frac12$ and $\tau-\frac12\le\frac{\tau^2}2$,
+\[
+y_i^-\le\bigl(\delta LS+\delta Lx_i+Lx_i\abs{\xi_i}-x_i\bigr)^+\le\delta LS+x_i\bigl(L\abs{\xi_i}-\tfrac12\bigr)^+\le\delta LS+\tfrac12x_iL^2\xi_i^2,
+\]
+and therefore $(y_i^-)^2\le2\delta^2L^2S^2+\frac12L^4x_i^2\xi_i^4$. The term which is linear in $\xi_i$ has mean zero, because its coefficient, including the indicator of $\{x_i<0\}$, is $\mathcal F_j$-measurable. Summation over $i$ and $S^2\le n\abs{x^-}^2$ give
+\[
+\E\abs{X_{j+1}^-}^2\le(1+\alpha\delta)\E\abs{X_j^-}^2+c\,\delta^2\bigl(\E\abs{X_j}^2+1\bigr),
+\]
+and the assertion follows from Lemma~\ref{lem:moment} by iteration.
+\end{proof}
+\leannote{\lean{euler_negative_part}, with \lean{np_step}, \lean{meanSqNeg}, \lean{meanSqNeg_nonneg}, \lean{memLp_np}, \lean{negRate}, \lean{negConst}, \lean{negative_step}, \lean{recursion_bound}}
+
+\begin{remark}\label{rem:order}
+Under the assumptions \eqref{noise} the order $\delta$ is optimal. Let $n=1$, $b=0$, $g(x)=x$, $X_0=1$, $N\delta=T$, and let $\xi_j$ be independent with values $\pm2$ with probability $\delta^2$ each and $\pm\sqrt\delta$ with probability $\frac12-\delta^2$ each, where $\delta\le\frac12$. Then $\E[X_{j+1}^2;X_{j+1}<0]\ge\E[X_j^2;X_j<0]+\delta^2\,\E[X_j^2;X_j>0]$ and $\E[X_{j+1}^2;X_{j+1}>0]\ge\E[X_j^2;X_j>0]$, so that $\E\abs{X_N^-}^2\ge T\delta$. For Gaussian increments $\xi_j=\sqrt\delta\gamma_j$ in the same example the negative part is much smaller. Indeed, $X_N<0$ requires that one of the factors $1+\xi_j$ is negative, and hence $\E\abs{X_N^-}^2\le N(1+\delta)^{N-1}\,\E[(1+\xi_0)^2;\,1+\xi_0<0]$, which tends to zero faster than every power of $\delta$.
+\end{remark}
+
+The scheme itself does not preserve the cone.
+
+\begin{proposition}\label{prop:leaves}
+For $x>0$, $\delta>0$ and a standard Gaussian variable $\gamma$ one has $x+x\sqrt\delta\gamma<0$ with positive probability.
+\end{proposition}
+\begin{proof}
+The event is $\{\gamma<-\delta^{-1/2}\}$, and the Gaussian density is positive.
+\end{proof}
+\leannote{\lean{euler_step_leaves_cone}}
+
+\begin{theorem}\label{thm:limit}
+Assume \eqref{lip}, \eqref{qp} and \eqref{mult}, and let $X_0\in L^2$ be nonnegative almost surely. For $m\in\mathbb N$ let $X^{(m)}$ be the schemes \eqref{euler} with $X^{(m)}_0=X_0$, step sizes $\delta_m\to0$ and increments satisfying \eqref{noise} with constants $\kappa,\kappa_4$ independent of $m$, and let $N_m\delta_m\le T$. Then $\E\abs{(X^{(m)}_{N_m})^-}^2\to0$. If $X\in L^2$ and $X^{(m)}_{N_m}\to X$ in mean square, then $X\ge0$ almost surely.
+\end{theorem}
+\begin{proof}
+The first assertion is contained in Theorem~\ref{thm:negative}. The second follows because $u\mapsto u^-$ is Lipschitz with constant $1$, so that $\E\abs{X^-}^2\le2\E\abs{(X^{(m)}_{N_m})^-}^2+2\E\abs{X-X^{(m)}_{N_m}}^2$.
+\end{proof}
+\leannote{\lean{euler_negative_part_tendsto}, \lean{limit_nonneg}}
+
+\begin{corollary}\label{cor:graph}
+Let $a_{ij}\ge0$ for $i,j\in I$, and let $f,g\colon\R\to\R$ be Lipschitz with $f(0)\ge0$ and $g(0)=0$. Then Theorem~\ref{thm:limit} applies to
+\[
+b_i(x)=\sum_ja_{ij}(x_j-x_i)+f(x_i),\qquad g_i(x)=g(x_i).
+\]
+\end{corollary}
+\begin{proof}
+If $x\ge0$ and $x_i=0$, then $b_i(x)=\sum_ja_{ij}x_j+f(0)\ge0$. The other conditions follow from the Lipschitz continuity.
+\end{proof}
+\leannote{\lean{graphDrift}, \lean{graphDrift_quasiPositive}, \lean{graphDrift_lipschitz}, \lean{graph_limit_nonneg}}
+
+\begin{remark}
+The convergence of the schemes is a hypothesis in Theorem~\ref{thm:limit}. For increments of Brownian motions and Lipschitz coefficients it is the classical theorem of Maruyama~\cite{Maruyama}, and the limit is the solution of $\dd X_i=b_i(X)\dd t+g_i(X)\dd W_i$; with this theorem, which is not formalised here, one recovers the known fact that the solution is nonnegative. The usual proof applies It\^o's formula to $\abs{x^-}^2$; as this function is of class $C^{1,1}$ but not $C^2$, an approximation is needed there. The argument above is an alternative in which only second and fourth moments of the increments occur. Corollary~\ref{cor:graph} may be regarded as a spatial discretisation of a reaction--diffusion equation with coloured multiplicative noise, where the constants $L$, $B$, $n$, $\kappa$ depend on the discretisation; we do not pass to the continuum.
+\end{remark}
+
+\section{Numerical checks}
+The script \nolinkurl{scripts/verify_weak_gamma_young_and_coloured_riesz.py} evaluates the constants and exponent identities of Theorems~\ref{thm:young} and~\ref{thm:colour}, Lemma~\ref{lem:hy}, Proposition~\ref{prop:heat} and Corollary~\ref{cor:unweighted} in floating-point arithmetic. For Section~\ref{sec:euler} it illustrates the decay of $\E\abs{X_N^-}^2$ with step size and the example of Remark~\ref{rem:order} (Theorem~\ref{thm:negative} gives the order in $\delta$ rather than a sharp constant). These checks are illustrations and are not part of any proof.
+
+\begin{thebibliography}{99}
+\bibitem{AGV} A.~Agresti, F.~Germ and M.~Veraar, \emph{Sharp bounds for non-trace class noise and applications to SPDEs}, preprint, arXiv:2601.19639v3, 2026.
+\bibitem{AGVlocal} A.~Agresti, F.~Germ and M.~Veraar, \emph{An optimal local theory for reaction-diffusion equations driven by non-trace-class noise}, preprint, arXiv:2606.07417v3, 2026.
+\bibitem{AV1} A.~Agresti and M.~Veraar, \emph{Nonlinear parabolic stochastic evolution equations in critical spaces part I. Stochastic maximal regularity and local existence}, Nonlinearity \textbf{35} (2022), no.~8, 4100--4210.
+\bibitem{AV2} A.~Agresti and M.~Veraar, \emph{Nonlinear parabolic stochastic evolution equations in critical spaces part II. Blow-up criteria and instantaneous regularization}, J. Evol. Equ. \textbf{22} (2022), no.~2, Paper No.~56.
+\bibitem{AVrd} A.~Agresti and M.~Veraar, \emph{Reaction-diffusion equations with transport noise and critical superlinear diffusion: Local well-posedness and positivity}, J. Differential Equations \textbf{368} (2023), 247--300.
+\bibitem{Assing} S.~Assing, \emph{Comparison of systems of stochastic partial differential equations}, Stochastic Process. Appl. \textbf{82} (1999), no.~2, 259--282.
+\bibitem{Carleson} L.~Becker, M.~I.~de Frutos-Fern\'andez, L.~Diedering, F.~van Doorn, S.~Gou\"ezel, E.~Karunus, E.~van de Meent, P.~Monticone, J.~Mulder-Sohn, J.~Portegies, J.~Roos, M.~Rothgang, J.~Sundstrom and J.~Tan, \emph{Formalizing Carleson's theorem in Lean}, preprint, arXiv:2609.31334, 2026.
+\bibitem{Blozinski} A.~P.~Blozinski, \emph{On a convolution theorem for $L(p,q)$ spaces}, Trans. Amer. Math. Soc. \textbf{164} (1972), 255--265.
+\bibitem{Bullen1} P.~S.~Bullen, \emph{Some extensions of the Hausdorff--Young and Paley theorems}, Canad. Math. Bull. \textbf{4} (1961), no.~2, 123--138.
+\bibitem{Bullen2} P.~S.~Bullen, \emph{Properties of the coefficients of orthonormal sequences}, Canad. J. Math. \textbf{13} (1961), 305--315.
+\bibitem{Cerrai} S.~Cerrai, \emph{A Khasminskii type averaging principle for stochastic reaction--diffusion equations}, Ann. Appl. Probab. \textbf{19} (2009), no.~3, 899--948; preprint version arXiv:0805.0294.
+\bibitem{Coelho} R.~Coelho, \emph{A machine-checked It\^o calculus for Brownian motion}, preprint, arXiv:2606.15089, 2026.
+\bibitem{CPS} J.~Cresson, B.~Puig and S.~Sonner, \emph{Stochastic models in biology and the invariance problem}, Discrete Contin. Dyn. Syst. Ser. B \textbf{21} (2016), no.~7, 2145--2168.
+\bibitem{BM} R.~Degenne, D.~Ledvinka, E.~Marion and P.~Pfaffelhuber, \emph{Formalization of Brownian motion in Lean}, preprint, arXiv:2511.20118, 2025.
+\bibitem{Fujita} H.~Fujita, \emph{On the blowing up of solutions of the Cauchy problem for $u_t=\Delta u+u^{1+\alpha}$}, J. Fac. Sci. Univ. Tokyo Sect.~I \textbf{13} (1966), 109--124.
+\bibitem{Giga} Y.~Giga, \emph{Solutions for semilinear parabolic equations in $L^p$ and regularity of weak solutions of the Navier--Stokes system}, J. Differential Equations \textbf{62} (1986), no.~2, 186--212.
+\bibitem{Grafakos} L.~Grafakos, \emph{Classical Fourier analysis}, 3rd ed., Graduate Texts in Mathematics, vol.~249, Springer, New York, 2014.
+\bibitem{HL28} G.~H.~Hardy and J.~E.~Littlewood, \emph{Some properties of fractional integrals.~I}, Math. Z. \textbf{27} (1928), 565--606.
+\bibitem{Hed72} L.~I.~Hedberg, \emph{On certain convolution inequalities}, Proc. Amer. Math. Soc. \textbf{36} (1972), 505--510.
+\bibitem{Hunt} R.~A.~Hunt, \emph{On $L(p,q)$ spaces}, Enseign. Math. (2) \textbf{12} (1966), 249--276.
+\bibitem{HNVW} T.~Hyt\"onen, J.~van Neerven, M.~Veraar and L.~Weis, \emph{Analysis in Banach spaces. Vol.~II. Probabilistic methods and operator theory}, Ergebnisse der Mathematik und ihrer Grenzgebiete, 3. Folge, vol.~67, Springer, 2017.
+\bibitem{Kotelenez} P.~Kotelenez, \emph{Comparison methods for a class of function valued stochastic partial differential equations}, Probab. Theory Related Fields \textbf{93} (1992), no.~1, 1--19.
+\bibitem{Krylov} N.~V.~Krylov, \emph{A relatively short proof of It\^o's formula for SPDEs and its applications}, Stoch. Partial Differ. Equ. Anal. Comput. \textbf{1} (2013), no.~1, 152--174.
+\bibitem{MZ} J.~Marcinkiewicz and A.~Zygmund, \emph{Some theorems on orthogonal systems}, Fund. Math. \textbf{28} (1937), 309--335.
+\bibitem{Maruyama} G.~Maruyama, \emph{Continuous Markov processes and stochastic equations}, Rend. Circ. Mat. Palermo (2) \textbf{4} (1955), 48--90.
+\bibitem{Mathlib} The mathlib Community, \emph{The Lean mathematical library}, Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020), ACM, 2020, 367--381.
+\bibitem{ONeil} R.~O'Neil, \emph{Convolution operators and $L(p,q)$ spaces}, Duke Math. J. \textbf{30} (1963), no.~1, 129--142.
+\bibitem{Sob38} S.~L.~Sobolev, \emph{On a theorem of functional analysis}, Mat. Sb. (N.S.) \textbf{4(46)} (1938), 471--497 (Russian); English transl. in Amer. Math. Soc. Transl. (2) \textbf{34} (1963), 39--68.
+\bibitem{TauCeti} The Tau Ceti Contributors, \emph{TauCeti}, Lean~4 library, \url{https://github.com/TauCetiProject/TauCeti}, revision \texttt{a6aa384}, 22 December 2026.
+\bibitem{Weissler} F.~B.~Weissler, \emph{Existence and non-existence of global solutions for a semilinear heat equation}, Israel J. Math. \textbf{38} (1981), no.~1--2, 29--40.
+\end{thebibliography}
+\end{document}
